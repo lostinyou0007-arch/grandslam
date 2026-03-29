@@ -1,0 +1,1092 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Grand Slam Shop | MLB Official Merchandise</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:wght@400;600;700&family=Noto+Sans+JP:wght@400;700&family=Noto+Sans+KR:wght@400;700&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --navy: #0a1628;
+    --red: #d01c2a;
+    --gold: #f5c842;
+    --cream: #f5f0e8;
+    --white: #ffffff;
+    --steel: #7a8a9a;
+    --card-bg: #111e33;
+    --font-en: 'Bebas Neue', sans-serif;
+    --font-body: 'Barlow Condensed', sans-serif;
+    --font-jp: 'Noto Sans JP', sans-serif;
+    --font-kr: 'Noto Sans KR', sans-serif;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--navy);
+    color: var(--cream);
+    font-family: var(--font-body);
+    overflow-x: hidden;
+  }
+
+  /* ── NOISE OVERLAY ── */
+  body::before {
+    content: '';
+    position: fixed; inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none; z-index: 9999; opacity: 0.4;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(10,22,40,0.95);
+    backdrop-filter: blur(12px);
+    border-bottom: 2px solid var(--red);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 2rem; height: 64px;
+  }
+
+  .nav-logo {
+    font-family: var(--font-en);
+    font-size: 2rem; color: var(--white);
+    letter-spacing: 2px;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .nav-logo span { color: var(--red); }
+  .nav-logo .ball {
+    width: 32px; height: 32px;
+    background: var(--white);
+    border-radius: 50%;
+    position: relative;
+    flex-shrink: 0;
+  }
+  .nav-logo .ball::before,.nav-logo .ball::after {
+    content:'';position:absolute;
+    border: 2px solid var(--red);
+    border-radius: 50%;
+    top:50%;transform:translateY(-50%);
+    height:70%;width:40%;
+  }
+  .nav-logo .ball::before{left:0;border-left:none;border-radius:0 50% 50% 0;}
+  .nav-logo .ball::after{right:0;border-right:none;border-radius:50% 0 0 50%;}
+
+  .nav-links {
+    display: flex; gap: 2rem;
+    list-style: none;
+  }
+  .nav-links a {
+    color: var(--cream); text-decoration: none;
+    font-size: 1rem; font-weight: 600; letter-spacing: 1px;
+    text-transform: uppercase;
+    transition: color .2s;
+  }
+  .nav-links a:hover { color: var(--gold); }
+
+  /* Language Switcher */
+  .lang-switcher {
+    display: flex; gap: 6px;
+  }
+  .lang-btn {
+    background: transparent;
+    border: 1px solid var(--steel);
+    color: var(--cream);
+    padding: 4px 10px;
+    font-family: var(--font-body);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 1px;
+    cursor: pointer;
+    border-radius: 2px;
+    transition: all .2s;
+  }
+  .lang-btn:hover,.lang-btn.active {
+    background: var(--red);
+    border-color: var(--red);
+    color: var(--white);
+  }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 90vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-left {
+    display: flex; flex-direction: column;
+    justify-content: center;
+    padding: 6rem 4rem;
+    position: relative; z-index: 2;
+  }
+
+  .hero-tag {
+    font-size: 0.8rem; letter-spacing: 4px;
+    color: var(--gold); text-transform: uppercase;
+    margin-bottom: 1.5rem;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .hero-tag::before {
+    content:''; display:block;
+    width:40px;height:2px;background:var(--gold);
+  }
+
+  .hero-title {
+    font-family: var(--font-en);
+    font-size: clamp(4rem, 8vw, 7rem);
+    line-height: 0.9;
+    color: var(--white);
+    margin-bottom: 0.5rem;
+  }
+  .hero-title .accent { color: var(--red); }
+  .hero-title .outline {
+    -webkit-text-stroke: 2px var(--white);
+    color: transparent;
+  }
+
+  .hero-sub {
+    margin-top: 1.5rem;
+    font-size: 1.1rem;
+    color: var(--steel);
+    max-width: 380px;
+    line-height: 1.6;
+    font-weight: 400;
+  }
+
+  .hero-ctas {
+    margin-top: 2.5rem;
+    display: flex; gap: 1rem; flex-wrap: wrap;
+  }
+  .btn-primary {
+    background: var(--red); color: var(--white);
+    border: none; padding: 14px 36px;
+    font-family: var(--font-en);
+    font-size: 1.2rem; letter-spacing: 2px;
+    cursor: pointer;
+    clip-path: polygon(0 0,calc(100% - 12px) 0,100% 12px,100% 100%,0 100%);
+    transition: background .2s, transform .15s;
+    text-decoration: none; display: inline-block;
+  }
+  .btn-primary:hover { background: #b0111f; transform: translateY(-2px); }
+
+  .btn-outline {
+    background: transparent;
+    border: 2px solid var(--cream);
+    color: var(--cream);
+    padding: 12px 32px;
+    font-family: var(--font-en);
+    font-size: 1.2rem; letter-spacing: 2px;
+    cursor: pointer;
+    text-decoration: none; display: inline-block;
+    transition: all .2s;
+  }
+  .btn-outline:hover {
+    background: var(--cream); color: var(--navy);
+  }
+
+  .hero-stats {
+    margin-top: 3rem;
+    display: flex; gap: 3rem;
+  }
+  .stat-num {
+    font-family: var(--font-en);
+    font-size: 2.5rem; color: var(--gold);
+    display:block;
+  }
+  .stat-label {
+    font-size: 0.75rem; letter-spacing:2px;
+    color: var(--steel); text-transform:uppercase;
+  }
+
+  .hero-right {
+    position: relative;
+    display: flex; align-items: center; justify-content: center;
+  }
+
+  /* Decorative big stitched ball */
+  .hero-ball-wrap {
+    position: relative;
+    width: 420px; height: 420px;
+    animation: floatBall 6s ease-in-out infinite;
+  }
+  @keyframes floatBall {
+    0%,100%{transform:translateY(0) rotate(0deg);}
+    50%{transform:translateY(-20px) rotate(8deg);}
+  }
+  .hero-ball {
+    width: 100%; height: 100%;
+    background: radial-gradient(circle at 35% 35%, #fff 0%, #e8e0d4 60%, #ccc 100%);
+    border-radius: 50%;
+    box-shadow: inset -30px -30px 60px rgba(0,0,0,0.3), 0 30px 80px rgba(0,0,0,0.5);
+    position:relative;overflow:hidden;
+  }
+  .hero-ball::before,.hero-ball::after {
+    content:'';position:absolute;
+    border: 6px solid var(--red);
+    border-radius:50%;
+    top:50%;transform:translateY(-50%);
+    height:75%;width:45%;
+  }
+  .hero-ball::before{left:0;border-left:none;border-radius:0 50% 50% 0;}
+  .hero-ball::after{right:0;border-right:none;border-radius:50% 0 0 50%;}
+
+  .hero-badge {
+    position:absolute;
+    background: var(--red);
+    color: var(--white);
+    font-family: var(--font-en);
+    font-size: 1rem; letter-spacing:1px;
+    padding: 8px 18px;
+    clip-path: polygon(8px 0,100% 0,100% 100%,0 100%,0 8px);
+  }
+  .hero-badge.top { top: 60px; right: -20px; }
+  .hero-badge.bot { bottom: 80px; left: -20px; background: var(--gold); color: var(--navy); }
+
+  /* diagonal stripe BG */
+  .hero::after {
+    content:'';position:absolute;
+    right:0;top:0;bottom:0;width:50%;
+    background: repeating-linear-gradient(
+      -45deg,
+      rgba(255,255,255,0.015) 0px,
+      rgba(255,255,255,0.015) 1px,
+      transparent 1px,
+      transparent 20px
+    );
+    pointer-events:none;
+  }
+
+  /* ── MARQUEE ── */
+  .ticker {
+    background: var(--red);
+    overflow: hidden;
+    white-space: nowrap;
+    padding: 10px 0;
+    border-top: 2px solid #ff3344;
+    border-bottom: 2px solid #9a0010;
+  }
+  .ticker-inner {
+    display: inline-block;
+    animation: ticker 30s linear infinite;
+    font-family: var(--font-en);
+    font-size: 1.1rem;
+    letter-spacing: 3px;
+    color: var(--white);
+  }
+  @keyframes ticker {
+    0%{transform:translateX(0);}
+    100%{transform:translateX(-50%);}
+  }
+
+  /* ── SECTION COMMON ── */
+  section { padding: 6rem 4rem; }
+  .section-header {
+    margin-bottom: 3rem;
+    display: flex; align-items: flex-end; justify-content: space-between;
+    flex-wrap: wrap; gap: 1rem;
+  }
+  .section-label {
+    font-size: 0.75rem; letter-spacing: 4px;
+    color: var(--gold); text-transform: uppercase;
+    margin-bottom: .5rem;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .section-label::before {
+    content:'';display:block;width:24px;height:2px;background:var(--gold);
+  }
+  .section-title {
+    font-family: var(--font-en);
+    font-size: clamp(2.5rem,5vw,4rem);
+    line-height: 1;
+    color: var(--white);
+  }
+
+  /* ── TEAMS STRIP ── */
+  .teams-strip {
+    padding: 3rem 4rem;
+    background: var(--card-bg);
+    border-top: 1px solid rgba(255,255,255,0.07);
+    border-bottom: 1px solid rgba(255,255,255,0.07);
+  }
+  .teams-grid {
+    display: flex;
+    gap: 2rem;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+  }
+  .team-chip {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    padding: 10px 20px;
+    font-family: var(--font-en);
+    font-size: 1.1rem; letter-spacing: 1px;
+    color: var(--steel);
+    cursor: pointer;
+    transition: all .2s;
+    display: flex; align-items: center; gap: 8px;
+    white-space: nowrap;
+  }
+  .team-chip:hover,.team-chip.active {
+    background: rgba(208,28,42,0.15);
+    border-color: var(--red);
+    color: var(--white);
+  }
+  .team-chip .dot {
+    width: 10px; height: 10px; border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  /* ── PRODUCTS ── */
+  #shop { background: var(--navy); }
+
+  .filters {
+    display: flex; gap: 8px; flex-wrap: wrap;
+    margin-bottom: 2.5rem;
+  }
+  .filter-btn {
+    background: transparent;
+    border: 1px solid rgba(255,255,255,0.15);
+    color: var(--steel);
+    padding: 7px 18px;
+    font-family: var(--font-body);
+    font-size: 0.85rem; font-weight: 600;
+    letter-spacing: 1px; text-transform: uppercase;
+    cursor: pointer; transition: all .2s;
+    border-radius: 2px;
+  }
+  .filter-btn:hover,.filter-btn.active {
+    background: var(--red); border-color: var(--red); color: var(--white);
+  }
+
+  .products-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .product-card {
+    background: var(--card-bg);
+    border: 1px solid rgba(255,255,255,0.06);
+    overflow: hidden;
+    cursor: pointer;
+    transition: transform .25s, border-color .25s;
+    position: relative;
+  }
+  .product-card:hover {
+    transform: translateY(-6px);
+    border-color: var(--red);
+  }
+
+  .product-img {
+    height: 220px;
+    display: flex; align-items: center; justify-content: center;
+    position: relative; overflow: hidden;
+    font-size: 6rem;
+    background: linear-gradient(135deg, rgba(255,255,255,0.04), rgba(255,255,255,0.01));
+  }
+
+  .product-badge {
+    position: absolute; top: 12px; left: 12px;
+    background: var(--red); color: var(--white);
+    font-size: 0.65rem; letter-spacing: 2px;
+    padding: 3px 10px; font-weight: 700;
+    text-transform: uppercase;
+  }
+  .product-badge.new { background: var(--gold); color: var(--navy); }
+  .product-badge.sale { background: var(--red); }
+
+  .product-body { padding: 1.2rem; }
+  .product-team {
+    font-size: 0.7rem; letter-spacing: 3px;
+    color: var(--gold); text-transform: uppercase;
+    margin-bottom: .4rem;
+  }
+  .product-name {
+    font-family: var(--font-en);
+    font-size: 1.4rem; color: var(--white);
+    margin-bottom: .3rem; line-height: 1.1;
+  }
+  .product-name-local {
+    font-size: 0.85rem; color: var(--steel);
+    margin-bottom: .8rem;
+  }
+  .product-footer {
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .product-price {
+    font-family: var(--font-en);
+    font-size: 1.6rem; color: var(--gold);
+  }
+  .product-price .old {
+    font-size: 1rem; color: var(--steel);
+    text-decoration: line-through; margin-right: 6px;
+  }
+  .add-cart {
+    background: var(--red); border: none;
+    color: var(--white);
+    width: 38px; height: 38px;
+    font-size: 1.2rem;
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    transition: background .2s;
+    clip-path: polygon(0 0,calc(100% - 8px) 0,100% 8px,100% 100%,0 100%);
+  }
+  .add-cart:hover { background: #ff2233; }
+
+  /* ── REGIONS ── */
+  #regions {
+    background: var(--card-bg);
+    border-top: 1px solid rgba(255,255,255,0.06);
+  }
+  .regions-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    margin-top: 1rem;
+  }
+  .region-card {
+    border: 1px solid rgba(255,255,255,0.08);
+    padding: 2.5rem 2rem;
+    position: relative; overflow: hidden;
+    transition: border-color .25s, transform .25s;
+    cursor: pointer;
+  }
+  .region-card:hover { border-color: var(--gold); transform: translateY(-4px); }
+  .region-card::before {
+    content: attr(data-flag);
+    position: absolute; right: -10px; top: -10px;
+    font-size: 6rem; opacity: 0.12;
+    line-height: 1;
+    pointer-events: none;
+  }
+  .region-name {
+    font-family: var(--font-en);
+    font-size: 2.5rem; color: var(--white);
+    margin-bottom: .3rem;
+  }
+  .region-local { font-size: 1.3rem; color: var(--gold); margin-bottom: .8rem; }
+  .region-desc { font-size: 0.9rem; color: var(--steel); line-height: 1.6; }
+  .region-teams {
+    margin-top: 1.2rem;
+    display: flex; gap: 8px; flex-wrap: wrap;
+  }
+  .region-tag {
+    font-size: 0.7rem; letter-spacing: 1px;
+    border: 1px solid rgba(255,255,255,0.15);
+    color: var(--steel); padding: 3px 10px;
+    text-transform: uppercase;
+  }
+
+  /* ── NEWSLETTER ── */
+  .newsletter {
+    background: linear-gradient(135deg, #1a0a10 0%, #0a1628 60%, #0d1e3a 100%);
+    padding: 5rem 4rem;
+    text-align: center;
+    position: relative; overflow: hidden;
+    border-top: 2px solid var(--red);
+  }
+  .newsletter::before {
+    content: '⚾';
+    position: absolute; font-size: 24rem;
+    opacity: 0.03; top: -60px; left: -80px;
+    pointer-events: none; line-height:1;
+  }
+  .newsletter-title {
+    font-family: var(--font-en);
+    font-size: clamp(2.5rem,5vw,4.5rem);
+    color: var(--white); margin-bottom: .5rem;
+  }
+  .newsletter-sub {
+    color: var(--steel); font-size: 1rem;
+    max-width: 500px; margin: 0 auto 2rem;
+    line-height: 1.6;
+  }
+  .newsletter-form {
+    display: flex; max-width: 480px;
+    margin: 0 auto; gap: 0;
+  }
+  .newsletter-form input {
+    flex: 1; background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-right: none;
+    color: var(--white);
+    padding: 14px 18px;
+    font-family: var(--font-body);
+    font-size: 0.95rem;
+    outline: none;
+  }
+  .newsletter-form input::placeholder { color: var(--steel); }
+  .newsletter-form input:focus { border-color: var(--red); }
+  .newsletter-form button {
+    background: var(--red); color: var(--white);
+    border: none;
+    padding: 14px 28px;
+    font-family: var(--font-en);
+    font-size: 1.1rem; letter-spacing: 2px;
+    cursor: pointer; transition: background .2s;
+  }
+  .newsletter-form button:hover { background: #b0111f; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: #050d1a;
+    border-top: 1px solid rgba(255,255,255,0.06);
+    padding: 4rem 4rem 2rem;
+  }
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 3rem;
+    margin-bottom: 3rem;
+  }
+  .footer-brand .nav-logo { font-size: 1.6rem; margin-bottom: 1rem; }
+  .footer-brand p {
+    color: var(--steel); font-size: 0.9rem; line-height: 1.7;
+    max-width: 260px;
+  }
+  .footer-col h4 {
+    font-family: var(--font-en);
+    font-size: 1.1rem; color: var(--white);
+    letter-spacing: 2px;
+    margin-bottom: 1.2rem;
+    text-transform: uppercase;
+  }
+  .footer-col ul { list-style: none; }
+  .footer-col ul li { margin-bottom: .6rem; }
+  .footer-col ul a {
+    color: var(--steel); text-decoration: none;
+    font-size: 0.9rem; transition: color .2s;
+  }
+  .footer-col ul a:hover { color: var(--gold); }
+  .footer-bottom {
+    border-top: 1px solid rgba(255,255,255,0.06);
+    padding-top: 2rem;
+    display: flex; align-items: center;
+    justify-content: space-between; flex-wrap: wrap; gap: 1rem;
+  }
+  .footer-bottom p { color: var(--steel); font-size: 0.8rem; }
+  .payment-icons {
+    display: flex; gap: 10px; align-items: center;
+  }
+  .pay-chip {
+    background: rgba(255,255,255,0.07);
+    padding: 4px 12px;
+    border-radius: 3px;
+    font-size: 0.75rem; color: var(--steel);
+    font-weight: 700; letter-spacing: 1px;
+  }
+
+  /* ── CART INDICATOR ── */
+  .cart-icon {
+    position: relative; cursor: pointer;
+    font-size: 1.4rem; color: var(--cream);
+    transition: color .2s;
+  }
+  .cart-icon:hover { color: var(--gold); }
+  .cart-count {
+    position: absolute; top: -8px; right: -8px;
+    background: var(--red); color: var(--white);
+    width: 18px; height: 18px;
+    border-radius: 50%;
+    font-size: 0.65rem; font-weight: 700;
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--font-body);
+  }
+
+  /* ── NOTIFICATION ── */
+  .notif {
+    position: fixed; bottom: 30px; right: 30px;
+    background: var(--card-bg);
+    border: 1px solid var(--red);
+    border-left: 4px solid var(--red);
+    padding: 14px 20px;
+    font-size: 0.9rem; color: var(--white);
+    z-index: 1000;
+    transform: translateX(140%);
+    transition: transform .3s ease;
+    max-width: 280px;
+  }
+  .notif.show { transform: translateX(0); }
+  .notif b { color: var(--gold); }
+
+  /* ── RESPONSIVE ── */
+  @media(max-width: 900px){
+    .hero { grid-template-columns: 1fr; min-height: auto; }
+    .hero-right { display: none; }
+    .hero-left { padding: 4rem 2rem; }
+    nav { padding: 0 1rem; }
+    .nav-links { display: none; }
+    section { padding: 4rem 1.5rem; }
+    .regions-grid { grid-template-columns: 1fr; }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+    .teams-strip { padding: 2rem 1.5rem; }
+  }
+  @media(max-width: 600px){
+    .footer-grid { grid-template-columns: 1fr; }
+    .newsletter { padding: 3rem 1.5rem; }
+    .newsletter-form { flex-direction: column; }
+    .newsletter-form input { border-right: 1px solid rgba(255,255,255,0.15); border-bottom: none; }
+  }
+
+  /* Language-specific text helpers */
+  .t { display: none; }
+  body.lang-en .t.en { display: inline; }
+  body.lang-jp .t.jp { display: inline; }
+  body.lang-kr .t.kr { display: inline; }
+  body.lang-jp .t.en,.body.lang-jp .t.kr { display: none; }
+
+  /* Animated underline links */
+  .underline-link {
+    color: var(--cream); text-decoration: none;
+    position: relative;
+  }
+  .underline-link::after {
+    content:'';position:absolute;bottom:-2px;left:0;
+    width:0;height:1px;background:var(--gold);
+    transition:width .3s;
+  }
+  .underline-link:hover::after { width:100%; }
+
+  /* entrance animation */
+  .fade-in {
+    opacity:0;transform:translateY(24px);
+    transition:opacity .6s ease,transform .6s ease;
+  }
+  .fade-in.visible { opacity:1;transform:translateY(0); }
+</style>
+</head>
+<body class="lang-en">
+
+<!-- NOTIFICATION -->
+<div class="notif" id="notif">
+  ⚾ <b id="notif-text">Item added to cart!</b>
+</div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">
+    <div class="ball"></div>
+    GRAND<span>SLAM</span>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#shop"><span class="t en">Shop</span><span class="t jp">ショップ</span><span class="t kr">쇼핑</span></a></li>
+    <li><a href="#regions"><span class="t en">Regions</span><span class="t jp">地域</span><span class="t kr">지역</span></a></li>
+    <li><a href="#newsletter"><span class="t en">Newsletter</span><span class="t jp">ニュースレター</span><span class="t kr">뉴스레터</span></a></li>
+  </ul>
+  <div style="display:flex;align-items:center;gap:1.2rem;">
+    <div class="lang-switcher">
+      <button class="lang-btn active" onclick="setLang('en')">EN</button>
+      <button class="lang-btn" onclick="setLang('jp')">日本語</button>
+      <button class="lang-btn" onclick="setLang('kr')">한국어</button>
+    </div>
+    <div class="cart-icon" onclick="openCart()">
+      🛒<span class="cart-count" id="cart-count">0</span>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" style="padding:0;">
+  <div class="hero-left fade-in">
+    <div class="hero-tag">
+      <span class="t en">Official MLB Merchandise</span>
+      <span class="t jp">MLB公式グッズ</span>
+      <span class="t kr">MLB 공식 상품</span>
+    </div>
+    <h1 class="hero-title">
+      <span class="t en">GRAND<br/><span class="accent">SLAM</span><br/><span class="outline">SHOP</span></span>
+      <span class="t jp">グランド<br/><span class="accent">スラム</span><br/><span class="outline">ショップ</span></span>
+      <span class="t kr">그랜드<br/><span class="accent">슬램</span><br/><span class="outline">샵</span></span>
+    </h1>
+    <p class="hero-sub">
+      <span class="t en">Authentic MLB jerseys, caps, and gear — shipped to USA, Japan &amp; Korea. Home runs delivered to your door.</span>
+      <span class="t jp">正規のMLBジャージ、キャップ、グッズをアメリカ、日本、韓国にお届けします。</span>
+      <span class="t kr">정품 MLB 저지, 모자, 굿즈를 미국, 일본, 한국으로 배송합니다.</span>
+    </p>
+    <div class="hero-ctas">
+      <a href="#shop" class="btn-primary">
+        <span class="t en">Shop Now</span>
+        <span class="t jp">今すぐ購入</span>
+        <span class="t kr">지금 쇼핑</span>
+      </a>
+      <a href="#regions" class="btn-outline">
+        <span class="t en">Our Regions</span>
+        <span class="t jp">配送地域</span>
+        <span class="t kr">배송 지역</span>
+      </a>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <span class="stat-num">30+</span>
+        <span class="stat-label"><span class="t en">MLB Teams</span><span class="t jp">チーム</span><span class="t kr">팀</span></span>
+      </div>
+      <div>
+        <span class="stat-num">3</span>
+        <span class="stat-label"><span class="t en">Countries</span><span class="t jp">カ国対応</span><span class="t kr">국가</span></span>
+      </div>
+      <div>
+        <span class="stat-num">500+</span>
+        <span class="stat-label"><span class="t en">Products</span><span class="t jp">商品</span><span class="t kr">상품</span></span>
+      </div>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-ball-wrap">
+      <div class="hero-ball"></div>
+    </div>
+    <div class="hero-badge top">⚾ 2025 Season</div>
+    <div class="hero-badge bot">🔥 New Arrivals</div>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker">
+  <span class="ticker-inner" id="ticker-text">
+    ⚾ FREE SHIPPING OVER $75 &nbsp;★&nbsp; MLB 2025 SEASON GEAR &nbsp;★&nbsp; SHIPS TO USA · JAPAN · KOREA &nbsp;★&nbsp; AUTHENTIC LICENSED PRODUCTS &nbsp;★&nbsp; 送料無料 $75以上 &nbsp;★&nbsp; 한국 무료배송 &nbsp;★&nbsp; WORLD SERIES COLLECTION &nbsp;★&nbsp; NEW ARRIVALS EVERY WEEK &nbsp;★&nbsp; ⚾ FREE SHIPPING OVER $75 &nbsp;★&nbsp; MLB 2025 SEASON GEAR &nbsp;★&nbsp; SHIPS TO USA · JAPAN · KOREA &nbsp;★&nbsp; AUTHENTIC LICENSED PRODUCTS &nbsp;★&nbsp; 送料無料 $75以上 &nbsp;★&nbsp; 한국 무료배송 &nbsp;★&nbsp; WORLD SERIES COLLECTION &nbsp;★&nbsp; NEW ARRIVALS EVERY WEEK &nbsp;★&nbsp;
+  </span>
+</div>
+
+<!-- TEAMS STRIP -->
+<div class="teams-strip">
+  <div class="teams-grid" id="teams-grid">
+    <div class="team-chip active" onclick="filterTeam('all')"><div class="dot" style="background:#f5c842"></div><span class="t en">All Teams</span><span class="t jp">全チーム</span><span class="t kr">전체</span></div>
+    <div class="team-chip" onclick="filterTeam('NYY')"><div class="dot" style="background:#003087"></div>NY Yankees</div>
+    <div class="team-chip" onclick="filterTeam('LAD')"><div class="dot" style="background:#005A9C"></div>LA Dodgers</div>
+    <div class="team-chip" onclick="filterTeam('BOS')"><div class="dot" style="background:#BD3039"></div>Boston Red Sox</div>
+    <div class="team-chip" onclick="filterTeam('CHC')"><div class="dot" style="background:#0E3386"></div>Chicago Cubs</div>
+    <div class="team-chip" onclick="filterTeam('SEA')"><div class="dot" style="background:#0C2C56"></div>Seattle Mariners</div>
+    <div class="team-chip" onclick="filterTeam('HOU')"><div class="dot" style="background:#002D62"></div>Houston Astros</div>
+    <div class="team-chip" onclick="filterTeam('ATL')"><div class="dot" style="background:#CE1141"></div>Atlanta Braves</div>
+    <div class="team-chip" onclick="filterTeam('SFG')"><div class="dot" style="background:#FD5A1E"></div>SF Giants</div>
+  </div>
+</div>
+
+<!-- SHOP -->
+<section id="shop">
+  <div class="section-header fade-in">
+    <div>
+      <div class="section-label">
+        <span class="t en">Our Collection</span>
+        <span class="t jp">コレクション</span>
+        <span class="t kr">컬렉션</span>
+      </div>
+      <h2 class="section-title">
+        <span class="t en">FEATURED GEAR</span>
+        <span class="t jp">注目商品</span>
+        <span class="t kr">추천 상품</span>
+      </h2>
+    </div>
+    <div class="filters">
+      <button class="filter-btn active" onclick="filterCat(this,'all')"><span class="t en">All</span><span class="t jp">すべて</span><span class="t kr">전체</span></button>
+      <button class="filter-btn" onclick="filterCat(this,'jersey')"><span class="t en">Jerseys</span><span class="t jp">ジャージ</span><span class="t kr">저지</span></button>
+      <button class="filter-btn" onclick="filterCat(this,'cap')"><span class="t en">Caps</span><span class="t jp">キャップ</span><span class="t kr">모자</span></button>
+      <button class="filter-btn" onclick="filterCat(this,'gear')"><span class="t en">Gear</span><span class="t jp">グッズ</span><span class="t kr">용품</span></button>
+      <button class="filter-btn" onclick="filterCat(this,'collectible')"><span class="t en">Collectibles</span><span class="t jp">コレクタブル</span><span class="t kr">컬렉터블</span></button>
+    </div>
+  </div>
+
+  <div class="products-grid" id="products-grid">
+    <!-- Cards injected by JS -->
+  </div>
+</section>
+
+<!-- REGIONS -->
+<section id="regions">
+  <div class="section-header fade-in">
+    <div>
+      <div class="section-label">
+        <span class="t en">Worldwide Delivery</span>
+        <span class="t jp">全世界配送</span>
+        <span class="t kr">전 세계 배송</span>
+      </div>
+      <h2 class="section-title">
+        <span class="t en">WE SHIP TO</span>
+        <span class="t jp">配送先</span>
+        <span class="t kr">배송 지역</span>
+      </h2>
+    </div>
+  </div>
+  <div class="regions-grid">
+    <div class="region-card fade-in" data-flag="🇺🇸">
+      <div class="region-name">USA</div>
+      <div class="region-local">United States</div>
+      <p class="region-desc">
+        <span class="t en">Free standard shipping on orders over $75. Express 2-day delivery available nationwide. Returns accepted within 30 days.</span>
+        <span class="t jp">$75以上のご注文で送料無料。全米2日速達配送も可能。30日以内返品対応。</span>
+        <span class="t kr">$75 이상 주문 시 무료 배송. 전국 2일 특급 배송 가능. 30일 이내 반품 가능.</span>
+      </p>
+      <div class="region-teams">
+        <span class="region-tag">Yankees</span>
+        <span class="region-tag">Dodgers</span>
+        <span class="region-tag">Red Sox</span>
+        <span class="region-tag">Cubs</span>
+        <span class="region-tag">+26 More</span>
+      </div>
+    </div>
+    <div class="region-card fade-in" data-flag="🇯🇵">
+      <div class="region-name">JAPAN</div>
+      <div class="region-local" style="font-family:var(--font-jp);">日本</div>
+      <p class="region-desc" style="font-family:var(--font-jp);">
+        <span class="t en">International shipping from $12. Get Shohei Ohtani &amp; Yoshida fan gear. Delivery in 5–10 business days. Japanese packaging available.</span>
+        <span class="t jp">国際送料は$12から。大谷翔平・吉田正尚のファングッズを取扱中。配送5〜10営業日。日本語パッケージ対応。</span>
+        <span class="t kr">국제 배송 $12부터. 오타니 쇼헤이 팬 굿즈 취급. 5~10 영업일 배송.</span>
+      </p>
+      <div class="region-teams">
+        <span class="region-tag">Dodgers</span>
+        <span class="region-tag">Mariners</span>
+        <span class="region-tag">Angels</span>
+        <span class="region-tag">Red Sox</span>
+      </div>
+    </div>
+    <div class="region-card fade-in" data-flag="🇰🇷">
+      <div class="region-name">KOREA</div>
+      <div class="region-local" style="font-family:var(--font-kr);">대한민국</div>
+      <p class="region-desc" style="font-family:var(--font-kr);">
+        <span class="t en">Ships from $10. Hyun-jin Ryu, Kim Ha-seong, and all Korean player merchandise. Delivery 5–8 business days to Seoul and nationwide.</span>
+        <span class="t jp">$10から配送。リュ・ヒョンジン、キム・ハソンの選手グッズ多数。ソウルほか全土5〜8営業日。</span>
+        <span class="t kr">$10부터 배송. 류현진, 김하성 등 한국 선수 굿즈. 서울 및 전국 5~8 영업일 배송.</span>
+      </p>
+      <div class="region-teams">
+        <span class="region-tag">Padres</span>
+        <span class="region-tag">Dodgers</span>
+        <span class="region-tag">Rangers</span>
+        <span class="region-tag">Astros</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NEWSLETTER -->
+<div class="newsletter" id="newsletter">
+  <h2 class="newsletter-title fade-in">
+    <span class="t en">JOIN THE LINEUP</span>
+    <span class="t jp">メルマガ登録</span>
+    <span class="t kr">뉴스레터 구독</span>
+  </h2>
+  <p class="newsletter-sub fade-in">
+    <span class="t en">Get 10% off your first order, exclusive drops, and MLB news delivered to your inbox.</span>
+    <span class="t jp">初回10%オフ、限定情報、MLBニュースをお届けします。</span>
+    <span class="t kr">첫 주문 10% 할인, 독점 신상품, MLB 뉴스를 받아보세요.</span>
+  </p>
+  <form class="newsletter-form" onsubmit="subscribe(event)">
+    <input type="email" id="email-input" placeholder="your@email.com" required/>
+    <button type="submit">
+      <span class="t en">Subscribe</span>
+      <span class="t jp">登録</span>
+      <span class="t kr">구독</span>
+    </button>
+  </form>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="nav-logo">
+        <div class="ball" style="width:24px;height:24px;"></div>
+        GRAND<span style="color:var(--red)">SLAM</span>
+      </div>
+      <p>
+        <span class="t en">Official MLB licensed merchandise store serving fans in USA, Japan &amp; Korea since 2024.</span>
+        <span class="t jp">アメリカ、日本、韓国のMLBファンに正規ライセンス商品をお届けするストアです。</span>
+        <span class="t kr">미국, 일본, 한국의 MLB 팬을 위한 공식 라이선스 굿즈 스토어입니다.</span>
+      </p>
+    </div>
+    <div class="footer-col">
+      <h4><span class="t en">Shop</span><span class="t jp">ショップ</span><span class="t kr">쇼핑</span></h4>
+      <ul>
+        <li><a href="#" class="underline-link"><span class="t en">Jerseys</span><span class="t jp">ジャージ</span><span class="t kr">저지</span></a></li>
+        <li><a href="#" class="underline-link"><span class="t en">Caps &amp; Hats</span><span class="t jp">キャップ</span><span class="t kr">모자</span></a></li>
+        <li><a href="#" class="underline-link"><span class="t en">Equipment</span><span class="t jp">グッズ</span><span class="t kr">용품</span></a></li>
+        <li><a href="#" class="underline-link"><span class="t en">Collectibles</span><span class="t jp">コレクタブル</span><span class="t kr">컬렉터블</span></a></li>
+        <li><a href="#" class="underline-link"><span class="t en">Sale</span><span class="t jp">セール</span><span class="t kr">세일</span></a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4><span class="t en">Help</span><span class="t jp">サポート</span><span class="t kr">도움말</span></h4>
+      <ul>
+        <li><a href="#" class="underline-link"><span class="t en">Size Guide</span><span class="t jp">サイズガイド</span><span class="t kr">사이즈 가이드</span></a></li>
+        <li><a href="#" class="underline-link"><span class="t en">Shipping Info</span><span class="t jp">配送情報</span><span class="t kr">배송 정보</span></a></li>
+        <li><a href="#" class="underline-link"><span class="t en">Returns</span><span class="t jp">返品</span><span class="t kr">반품</span></a></li>
+        <li><a href="#" class="underline-link"><span class="t en">Track Order</span><span class="t jp">注文追跡</span><span class="t kr">주문 추적</span></a></li>
+        <li><a href="#" class="underline-link"><span class="t en">Contact Us</span><span class="t jp">お問合せ</span><span class="t kr">문의하기</span></a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4><span class="t en">Regions</span><span class="t jp">地域</span><span class="t kr">지역</span></h4>
+      <ul>
+        <li><a href="#" class="underline-link">🇺🇸 United States</a></li>
+        <li><a href="#" class="underline-link">🇯🇵 日本</a></li>
+        <li><a href="#" class="underline-link">🇰🇷 대한민국</a></li>
+      </ul>
+      <h4 style="margin-top:1.5rem;">
+        <span class="t en">Follow</span>
+        <span class="t jp">フォロー</span>
+        <span class="t kr">팔로우</span>
+      </h4>
+      <ul>
+        <li><a href="#" class="underline-link">Instagram</a></li>
+        <li><a href="#" class="underline-link">Twitter / X</a></li>
+        <li><a href="#" class="underline-link">YouTube</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 GrandSlam Shop. <span class="t en">All rights reserved. MLB trademarks used under license.</span><span class="t jp">全著作権所有。MLBの商標はライセンスの下で使用されています。</span><span class="t kr">모든 권리 보유. MLB 상표는 라이선스 하에 사용됩니다.</span></p>
+    <div class="payment-icons">
+      <span class="pay-chip">VISA</span>
+      <span class="pay-chip">MC</span>
+      <span class="pay-chip">AMEX</span>
+      <span class="pay-chip">PayPal</span>
+      <span class="pay-chip">카카오페이</span>
+      <span class="pay-chip">PayPay</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+// ── Product Data ──
+const products = [
+  { id:1, cat:'jersey', team:'NYY', emoji:'⚾', name:'NY Yankees Authentic Jersey', jp:'NYヤンキース オーセンティックジャージ', kr:'NY 양키스 정품 저지', price:149.99, old:null, badge:'new', color:'#003087' },
+  { id:2, cat:'jersey', team:'LAD', emoji:'⚾', name:'LA Dodgers #17 Ohtani Jersey', jp:'LAドジャース 大谷#17 ジャージ', kr:'LA 다저스 #17 오타니 저지', price:179.99, old:199.99, badge:'sale', color:'#005A9C' },
+  { id:3, cat:'cap', team:'NYY', emoji:'🧢', name:'Yankees Classic 59FIFTY Cap', jp:'ヤンキース 59FIFTYキャップ', kr:'양키스 클래식 59FIFTY 모자', price:42.99, old:null, badge:'new', color:'#003087' },
+  { id:4, cat:'cap', team:'BOS', emoji:'🧢', name:'Red Sox Adjustable Snapback', jp:'レッドソックス スナップバック', kr:'레드삭스 스냅백', price:35.99, old:null, badge:null, color:'#BD3039' },
+  { id:5, cat:'gear', team:'SEA', emoji:'🤿', name:'Mariners Dugout Backpack', jp:'マリナーズ ダグアウトバックパック', kr:'마리너스 더그아웃 백팩', price:64.99, old:79.99, badge:'sale', color:'#0C2C56' },
+  { id:6, cat:'collectible', team:'LAD', emoji:'🏆', name:'Dodgers World Series Trophy Replica', jp:'ドジャース WS トロフィーレプリカ', kr:'다저스 월드시리즈 트로피 레플리카', price:89.99, old:null, badge:null, color:'#005A9C' },
+  { id:7, cat:'jersey', team:'CHC', emoji:'⚾', name:'Chicago Cubs Home Jersey', jp:'シカゴカブス ホームジャージ', kr:'시카고 컵스 홈 저지', price:139.99, old:null, badge:null, color:'#0E3386' },
+  { id:8, cat:'gear', team:'HOU', emoji:'🧤', name:'Astros Batting Gloves Pro', jp:'アストロズ バッティンググローブ', kr:'애스트로스 배팅 글러브 프로', price:29.99, old:null, badge:'new', color:'#002D62' },
+  { id:9, cat:'cap', team:'ATL', emoji:'🧢', name:'Braves Tomahawk Fitted Cap', jp:'ブレーブス トマホークキャップ', kr:'브레이브스 토마호크 피티드 캡', price:44.99, old:null, badge:null, color:'#CE1141' },
+  { id:10, cat:'collectible', team:'SFG', emoji:'🎯', name:"Giants McCovey Cove Ball Set", jp:'ジャイアンツ マコービーコーブ ボールセット', kr:'자이언츠 맥코비 코브 볼 세트', price:54.99, old:69.99, badge:'sale', color:'#FD5A1E' },
+  { id:11, cat:'jersey', team:'SEA', emoji:'⚾', name:'Mariners Ichiro Tribute Jersey', jp:'マリナーズ イチロートリビュートジャージ', kr:'마리너스 이치로 트리뷰트 저지', price:159.99, old:null, badge:'new', color:'#0C2C56' },
+  { id:12, cat:'gear', team:'NYY', emoji:'🎒', name:'Yankees Stadium Tote Bag', jp:'ヤンキース スタジアムトートバッグ', kr:'양키스 스타디움 토트백', price:22.99, old:null, badge:null, color:'#003087' },
+];
+
+let cartCount = 0;
+let currentCat = 'all';
+let currentTeam = 'all';
+let currentLang = 'en';
+
+function renderProducts() {
+  const grid = document.getElementById('products-grid');
+  const filtered = products.filter(p =>
+    (currentCat === 'all' || p.cat === currentCat) &&
+    (currentTeam === 'all' || p.team === currentTeam)
+  );
+  if(filtered.length === 0){
+    grid.innerHTML = `<div style="grid-column:1/-1;text-align:center;color:var(--steel);padding:3rem;font-size:1.2rem;">
+      <div style="font-size:3rem;margin-bottom:.5rem;">⚾</div>
+      ${currentLang==='jp'?'商品が見つかりません':currentLang==='kr'?'상품을 찾을 수 없습니다':'No products found for this selection.'}
+    </div>`;
+    return;
+  }
+  grid.innerHTML = filtered.map(p => `
+    <div class="product-card fade-in" data-cat="${p.cat}" data-team="${p.team}">
+      <div class="product-img" style="background:linear-gradient(135deg,${p.color}22,${p.color}08);">
+        <span style="font-size:5rem;filter:drop-shadow(0 4px 16px ${p.color}66)">${p.emoji}</span>
+        ${p.badge?`<div class="product-badge ${p.badge}">${p.badge==='new'?'NEW':'SALE'}</div>`:''}
+      </div>
+      <div class="product-body">
+        <div class="product-team">${p.team}</div>
+        <div class="product-name">${p.name}</div>
+        <div class="product-name-local" style="font-family:${currentLang==='jp'?'var(--font-jp)':currentLang==='kr'?'var(--font-kr)':'var(--font-body)'}">
+          ${currentLang==='jp'?p.jp:currentLang==='kr'?p.kr:p.cat.charAt(0).toUpperCase()+p.cat.slice(1)}
+        </div>
+        <div class="product-footer">
+          <div class="product-price">
+            ${p.old?`<span class="old">$${p.old.toFixed(2)}</span>`:''}
+            $${p.price.toFixed(2)}
+          </div>
+          <button class="add-cart" onclick="addToCart(${p.id},'${p.name}')">+</button>
+        </div>
+      </div>
+    </div>
+  `).join('');
+  observeFadeIns();
+}
+
+function filterCat(btn, cat){
+  document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  currentCat = cat;
+  renderProducts();
+}
+
+function filterTeam(team){
+  document.querySelectorAll('.team-chip').forEach(c=>c.classList.remove('active'));
+  event.currentTarget.classList.add('active');
+  currentTeam = team;
+  renderProducts();
+}
+
+function addToCart(id, name){
+  cartCount++;
+  document.getElementById('cart-count').textContent = cartCount;
+  const msgs = {
+    en: `<b>${name}</b> added to cart!`,
+    jp: `<b>${products.find(p=>p.id===id).jp}</b>をカートに追加しました！`,
+    kr: `<b>${products.find(p=>p.id===id).kr}</b>을(를) 장바구니에 추가했습니다!`,
+  };
+  showNotif(msgs[currentLang]);
+}
+
+function openCart(){
+  showNotif(
+    currentLang==='jp'?`カートに <b>${cartCount}</b> 点あります`:
+    currentLang==='kr'?`장바구니에 <b>${cartCount}</b>개의 항목이 있습니다`:
+    `You have <b>${cartCount}</b> item(s) in your cart`
+  );
+}
+
+function showNotif(html){
+  const n = document.getElementById('notif');
+  document.getElementById('notif-text').innerHTML = html;
+  n.classList.add('show');
+  clearTimeout(n._t);
+  n._t = setTimeout(()=>n.classList.remove('show'), 3000);
+}
+
+function setLang(lang){
+  currentLang = lang;
+  document.body.className = `lang-${lang}`;
+  document.querySelectorAll('.lang-btn').forEach(b=>b.classList.remove('active'));
+  document.querySelectorAll('.lang-btn').forEach(b=>{
+    if(b.textContent.trim().toLowerCase()===lang||
+       b.textContent.trim()==='日本語'&&lang==='jp'||
+       b.textContent.trim()==='한국어'&&lang==='kr'){
+      b.classList.add('active');
+    }
+  });
+  renderProducts();
+}
+
+function subscribe(e){
+  e.preventDefault();
+  const msgs = {en:'Thanks! You\'re on the list. 10% off coming your way ⚾', jp:'ご登録ありがとうございます！10%OFFクーポンをお送りします。', kr:'감사합니다! 10% 할인 쿠폰을 보내드립니다 ⚾'};
+  showNotif(msgs[currentLang]);
+  document.getElementById('email-input').value='';
+}
+
+// ── Intersection Observer fade-in ──
+function observeFadeIns(){
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{ if(e.isIntersecting) e.target.classList.add('visible'); });
+  },{ threshold:0.1 });
+  document.querySelectorAll('.fade-in:not(.visible)').forEach(el=>io.observe(el));
+}
+
+// ── Init ──
+renderProducts();
+observeFadeIns();
+
+// Hero entrance
+setTimeout(()=>{
+  document.querySelector('.hero-left').classList.add('visible');
+},100);
+</script>
+</body>
+</html>
